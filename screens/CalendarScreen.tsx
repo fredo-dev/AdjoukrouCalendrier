@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { View, Text, FlatList, TouchableOpacity, Share, StyleSheet, Platform } from "react-native";
+import { View, Text, FlatList, TouchableOpacity, Share, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { colors } from "../theme";
 import { MONTHS } from "../data/adjoukrouData";
@@ -27,25 +27,9 @@ export default function CalendarScreen() {
     if (m > 11) { m = 0; y++; }
     setMonth(m); setYear(y);
   };
-
-  const share = async (i: DayInfo) => {
+  const share = (i: DayInfo) => {
     const today = i.year === now.getFullYear() && i.month === now.getMonth() && i.day === now.getDate();
-    const message = shareText(i, today);
-
-    if (Platform.OS === "web") {
-      if (navigator.share) {
-        try {
-          await navigator.share({ text: message });
-          return;
-        } catch {}
-      }
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(message);
-        window.alert("Texte copié dans le presse-papiers !");
-      }
-    } else {
-      Share.share({ message });
-    }
+    Share.share({ message: shareText(i, today) });
   };
 
   return (
@@ -56,7 +40,7 @@ export default function CalendarScreen() {
         <TouchableOpacity onPress={() => go(-1)} hitSlop={10}><Ionicons name="chevron-back" size={26} color={colors.accent} /></TouchableOpacity>
         <View style={s.center}>
           <Text style={s.mAdj}>{MONTHS[month].adj}</Text>
-          <Text style={s.mFr}>{year}</Text>
+          <Text style={s.mFr}>{MONTHS[month].fr} {year}</Text>
         </View>
         <TouchableOpacity onPress={() => { setYear(now.getFullYear()); setMonth(now.getMonth()); }} style={s.todayBtn}>
           <Text style={s.todayTxt}>Aujourd'hui</Text>
@@ -91,8 +75,8 @@ const s = StyleSheet.create({
   pad: { padding: 12, paddingBottom: 4 },
   selector: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 12, paddingVertical: 8 },
   center: { flex: 1, alignItems: "center" },
-  mAdj: { fontSize: 19, fontWeight: "800", color: colors.accent, textAlign: "center" },
-  mFr: { fontSize: 13, fontWeight: "700", color: colors.muted },
+  mAdj: { fontSize: 20, fontWeight: "800", color: colors.accent },
+  mFr: { fontSize: 13, color: colors.muted },
   todayBtn: { borderColor: colors.gold, borderWidth: 1, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 4, marginRight: 8 },
   todayTxt: { color: colors.gold, fontWeight: "700", fontSize: 12 },
   head: { flexDirection: "row", paddingHorizontal: 12, paddingVertical: 6, backgroundColor: colors.border },
