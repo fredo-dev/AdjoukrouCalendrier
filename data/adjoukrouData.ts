@@ -1,0 +1,48 @@
+// ===== Cycle de 6 jours =====
+export const ADJ_WEEK = ["Lis", "Libgis", "Low", "Litchôtch", "Li", "Lètchou"] as const;
+export const LIBGIS_INDEX = 1; // toujours affiché en rouge #D32F2F et en gras
+
+// ===== Mois (index 0 = janvier) — à compléter ! =====
+export const MONTHS: { fr: string; adj: string }[] = [
+  { fr: "Janvier", adj: "À compléter (janvier)" },
+  { fr: "Février", adj: "À compléter (février)" },
+  { fr: "Mars", adj: "À compléter (mars)" },
+  { fr: "Avril", adj: "Awl yar" },
+  { fr: "Mai", adj: "Awl yen" },
+  { fr: "Juin", adj: "Awl nonhonn" },
+  { fr: "Juillet", adj: "À compléter (juillet)" },
+  { fr: "Août", adj: "À compléter (août)" },
+  { fr: "Septembre", adj: "À compléter (septembre)" },
+  { fr: "Octobre", adj: "À compléter (octobre)" },
+  { fr: "Novembre", adj: "À compléter (novembre)" },
+  { fr: "Décembre", adj: "À compléter (décembre)" },
+];
+
+// ===== Prénoms et fêtes, clé "MM-JJ" — ajoutez les autres mois ici =====
+export const DAY_NAMES: Record<string, string> = {
+  // Avril
+  "04-01": "Litchi, Eteku", "04-02": "Abedi", "04-03": "Dogbo", "04-04": "Adjeb", "04-05": "Milel(le)",
+  "04-06": "Asra", "04-07": "Djêdjmelm", "04-08": "Lorme", "04-09": "Melany", "04-10": "Oboru",
+  "04-11": "Meledjmel", "04-12": "Sêké", "04-13": "Mun", "04-14": "Esmeledj", "04-15": "Honn",
+  "04-16": "Atchôri, Ndjessa", "04-17": "Kuk", "04-18": "Esi", "04-19": "Kiriel(le)", "04-20": "Sôcôtchè",
+  "04-21": "Melm", "04-22": "Nikpi", "04-23": "Abude", "04-24": "Obrô", "04-25": "Yu",
+  "04-26": "Akésse", "04-27": "Nanne", "04-28": "Yed", "04-29": "Gboku", "04-30": "Yowl, Yey, Adje",
+  // Mai
+  "05-01": "Fête du Travail", "05-02": "Agbrê", "05-03": "Bian", "05-04": "Name", "05-05": "Djedjyu",
+  "05-06": "Yedmel", "05-07": "Agney", "05-08": "Djaman", "05-09": "Ascension", "05-10": "Kômess",
+  "05-11": "Eg. Djôbô", "05-12": "Sel", "05-13": "Buaye", "05-14": "Yebl", "05-15": "Metch",
+  "05-16": "Dogne", "05-17": "Adjessi", "05-18": "Kimnel", "05-19": "Manhes (Pentecôte)", "05-20": "N'dri",
+  "05-21": "Boni", "05-22": "Manan", "05-23": "Adangba", "05-24": "Kêsu", "05-25": "Djedjey",
+  "05-26": "Fête des Mères", "05-27": "Dabuatchi", "05-28": "Sebm", "05-29": "Adja", "05-30": "Yaw",
+  "05-31": "Boy",
+  // Juin
+  "06-01": "Agnimel", "06-02": "Amne", "06-03": "Djêdje", "06-04": "Lakp", "06-05": "Legbedji",
+  "06-06": "Diman", "06-07": "Omness", "06-08": "Kobi", "06-09": "Yedey", "06-10": "Iriel(le)",
+  "06-11": "Abu", "06-12": "Melyu", "06-13": "Djedjakpa", "06-14": "Tanoh", "06-15": "Djadje",
+  "06-16": "Nyam-Bia", "06-17": "Fête des Pères", "06-18": "Gbôru", "06-19": "Mpê", "06-20": "Dagri",
+  "06-21": "Boti", "06-22": "Komnel", "06-23": "Djako", "06-24": "Suwey", "06-25": "Obia",
+  "06-26": "Nommelany", "06-27": "Adingra", "06-28": "Yangbra", "06-29": "Bêkê", "06-30": "Esmelm",
+};
+
+// Clés "MM-JJ" qui sont des fêtes (affichées en rouge/ocre)
+export const HOLIDAYS = new Set(["04-01", "05-01", "05-09", "05-19", "05-26", "06-17"]);
