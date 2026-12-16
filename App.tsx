@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, Platform } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { colors } from "./theme";
@@ -15,6 +15,22 @@ export default function App() {
   // Si le rappel est actif, on reprogramme les 30 prochains jours à chaque ouverture
   useEffect(() => {
     isDailyEnabled().then((on) => on && enableDaily(7, 0)).catch(() => {});
+  }, []);
+
+  // Activation de la PWA sur le navigateur Web
+  useEffect(() => {
+    if (Platform.OS === "web") {
+      if (!document.querySelector('link[rel="manifest"]')) {
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = "/manifest.json";
+        document.head.appendChild(link);
+      }
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
+    }
   }, []);
 
   return (
