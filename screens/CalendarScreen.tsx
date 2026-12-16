@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { View, Text, FlatList, TouchableOpacity, Share, StyleSheet } from "react-native";
+import { View, Text, FlatList, TouchableOpacity, Share, StyleSheet, Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { colors } from "../theme";
 import { MONTHS } from "../data/adjoukrouData";
@@ -27,9 +27,25 @@ export default function CalendarScreen() {
     if (m > 11) { m = 0; y++; }
     setMonth(m); setYear(y);
   };
-  const share = (i: DayInfo) => {
+
+  const share = async (i: DayInfo) => {
     const today = i.year === now.getFullYear() && i.month === now.getMonth() && i.day === now.getDate();
-    Share.share({ message: shareText(i, today) });
+    const message = shareText(i, today);
+
+    if (Platform.OS === "web") {
+      if (navigator.share) {
+        try {
+          await navigator.share({ text: message });
+          return;
+        } catch {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(message);
+        window.alert("Texte copié dans le presse-papiers !");
+      }
+    } else {
+      Share.share({ message });
+    }
   };
 
   return (
