@@ -2,24 +2,26 @@
 export const ADJ_WEEK = ["Lis", "Libgis", "Low", "Litchôtch", "Li", "Lètchou"] as const;
 export const LIBGIS_INDEX = 1; // toujours affiché en rouge #D32F2F et en gras
 
-// ===== Mois (index 0 = janvier) — à compléter ! =====
+// ===== Les 12 mois de l'année en Adjoukrou (index 0 = janvier) =====
 export const MONTHS: { fr: string; adj: string }[] = [
-  { fr: "Janvier", adj: "À compléter (janvier)" },
-  { fr: "Février", adj: "À compléter (février)" },
-  { fr: "Mars", adj: "À compléter (mars)" },
+  { fr: "Janvier", adj: "Awl krɛkrɛ (Awl yam)" },
+  { fr: "Février", adj: "Awl yoŋ" },
+  { fr: "Mars", adj: "Awl yaŋan" },
   { fr: "Avril", adj: "Awl yar" },
   { fr: "Mai", adj: "Awl yen" },
   { fr: "Juin", adj: "Awl nonhonn" },
-  { fr: "Juillet", adj: "À compléter (juillet)" },
-  { fr: "Août", adj: "À compléter (août)" },
-  { fr: "Septembre", adj: "À compléter (septembre)" },
-  { fr: "Octobre", adj: "À compléter (octobre)" },
-  { fr: "Novembre", adj: "À compléter (novembre)" },
-  { fr: "Décembre", adj: "À compléter (décembre)" },
+  { fr: "Juillet", adj: "Awl lobŋ" },
+  { fr: "Août", adj: "Awl niwŋ" },
+  { fr: "Septembre", adj: "Awl libm" },
+  { fr: "Octobre", adj: "Awl lɛw" },
+  { fr: "Novembre", adj: "Awl lɛw ni krɛkrɛ" },
+  { fr: "Décembre", adj: "Awl lɛw ni yoŋ" },
 ];
 
-// ===== Prénoms et fêtes, clé "MM-JJ" — ajoutez les autres mois ici =====
+// ===== Prénoms et fêtes, clé "MM-JJ" =====
 export const DAY_NAMES: Record<string, string> = {
+  // Janvier
+  "01-01": "Jour de l'An",
   // Avril
   "04-01": "Litchi, Eteku", "04-02": "Abedi", "04-03": "Dogbo", "04-04": "Adjeb", "04-05": "Milel(le)",
   "04-06": "Asra", "04-07": "Djêdjmelm", "04-08": "Lorme", "04-09": "Melany", "04-10": "Oboru",
@@ -42,10 +44,32 @@ export const DAY_NAMES: Record<string, string> = {
   "06-16": "Nyam-Bia", "06-17": "Fête des Pères", "06-18": "Gbôru", "06-19": "Mpê", "06-20": "Dagri",
   "06-21": "Boti", "06-22": "Komnel", "06-23": "Djako", "06-24": "Suwey", "06-25": "Obia",
   "06-26": "Nommelany", "06-27": "Adingra", "06-28": "Yangbra", "06-29": "Bêkê", "06-30": "Esmelm",
+  // Août
+  "08-07": "Fête de l'Indépendance (CI)",
+  "08-15": "Assomption",
+  // Novembre
+  "11-01": "Toussaint",
+  "11-15": "Journée Nationale de la Paix",
+  // Décembre
+  "12-25": "Noël",
 };
 
 // Clés "MM-JJ" qui sont des fêtes (affichées en rouge/ocre)
-export const HOLIDAYS = new Set(["04-01", "05-01", "05-09", "05-19", "05-26", "06-17"]);
+export const HOLIDAYS = new Set([
+  "01-01",
+  "04-01",
+  "05-01",
+  "05-09",
+  "05-19",
+  "05-26",
+  "06-17",
+  "08-07",
+  "08-15",
+  "11-01",
+  "11-15",
+  "12-25",
+]);
+
 // ===== Signification culturelle et conseils des 6 jours du cycle =====
 export interface DayMeaning {
   titre: string;
@@ -63,7 +87,7 @@ export const ADJ_DAY_MEANINGS: Record<string, DayMeaning> = {
   },
   Libgis: {
     titre: "Jour sacré de recueillement (En rouge)",
-    signification: "Jour de respect des ancêtres et de la terre. Traditonnellement marqué comme jour de repos spirituel.",
+    signification: "Jour de respect des ancêtres et de la terre. Traditionnellement marqué comme jour de repos spirituel.",
     conseil: "Privilégiez la famille, le repos et les échanges pacifiques. Évitez les grands travaux de la terre.",
     statut: "Sacré / Repos",
   },
