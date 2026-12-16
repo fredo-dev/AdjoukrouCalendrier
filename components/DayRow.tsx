@@ -12,7 +12,7 @@ function DayRow({ info, isToday, onShare }: { info: DayInfo; isToday: boolean; o
   return (
     <View style={[s.row, isToday && s.today]}>
       <Text style={[s.adj, lib && s.lib]}>{info.adjName}</Text>
-      <Text style={s.init}>{info.frInitial}</Text>
+      <Text style={s.init}>{info.adjInitial}</Text>
       <Text style={s.num}>{info.day}</Text>
       <Text style={[s.name, info.isHoliday && s.holiday]} numberOfLines={1}>{info.name || "—"}</Text>
       <TouchableOpacity onPress={() => onShare(info)} hitSlop={10} accessibilityLabel="Partager">
@@ -28,7 +28,7 @@ const s = StyleSheet.create({
   today: { backgroundColor: colors.todayBg },
   adj: { width: 92, fontSize: 15, color: colors.text, fontWeight: "500" },
   lib: { color: colors.libgis, fontWeight: "800" },
-  init: { width: 28, color: colors.muted, textAlign: "center" },
+  init: { width: 28, color: colors.muted, textAlign: "center", fontSize: 13 },
   num: { width: 36, fontSize: 17, fontWeight: "700", color: colors.text, textAlign: "center" },
   name: { flex: 1, marginLeft: 10, fontSize: 15, color: colors.text },
   holiday: { color: colors.accent, fontWeight: "700" },

@@ -10,7 +10,7 @@ export default function TodayCard({ info, label = "Aujourd'hui" }: { info: DayIn
     <View style={s.card}>
       <Text style={s.label}>{label}</Text>
       <Text style={s.date}>
-        {info.frWeekday} {info.day} {MONTHS[info.month].fr.toLowerCase()} {info.year}
+        {info.adjWeekday} {info.day} {MONTHS[info.month].adj} {info.year}
       </Text>
       <Text style={[s.adj, lib && s.lib]}>{info.adjName}</Text>
       <Text style={s.name}>{info.name || "—"}</Text>
@@ -21,7 +21,7 @@ export default function TodayCard({ info, label = "Aujourd'hui" }: { info: DayIn
 const s = StyleSheet.create({
   card: { backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, borderRadius: 16, padding: 16, alignItems: "center" },
   label: { color: colors.gold, fontWeight: "700", letterSpacing: 1, textTransform: "uppercase", fontSize: 12 },
-  date: { color: colors.muted, marginTop: 4, textTransform: "capitalize" },
+  date: { color: colors.muted, marginTop: 4 },
   adj: { fontSize: 40, fontWeight: "800", color: colors.text, marginTop: 2 },
   lib: { color: colors.libgis, fontWeight: "900" },
   name: { fontSize: 18, color: colors.accent, fontWeight: "600" },

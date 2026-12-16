@@ -6,12 +6,12 @@ import { MONTHS, ADJ_DAY_MEANINGS } from "../data/adjoukrouData";
 import { daysInMonth, getDayInfo } from "../utils/calendarLogic";
 import TodayCard from "../components/TodayCard";
 
-function Stepper({ label, value, onMinus, onPlus }: { label: string; value: string; onMinus: () => void; onPlus: () => void }) {
+function Stepper({ label, value, onMinus, onPlus, smallVal = false }: { label: string; value: string; onMinus: () => void; onPlus: () => void; smallVal?: boolean }) {
   return (
     <View style={s.step}>
       <Text style={s.stepLabel}>{label}</Text>
       <TouchableOpacity style={s.btn} onPress={onPlus}><Text style={s.btnTxt}>▲</Text></TouchableOpacity>
-      <Text style={s.val}>{value}</Text>
+      <Text style={[s.val, smallVal && { fontSize: 14, textAlign: "center" }]} numberOfLines={2}>{value}</Text>
       <TouchableOpacity style={s.btn} onPress={onMinus}><Text style={s.btnTxt}>▼</Text></TouchableOpacity>
     </View>
   );
@@ -19,7 +19,7 @@ function Stepper({ label, value, onMinus, onPlus }: { label: string; value: stri
 
 export default function BirthdayScreen() {
   const [y, setY] = useState(2000);
-  const [m, setM] = useState(3); // Avril par défaut (mois déjà complet)
+  const [m, setM] = useState(3);
   const [d, setD] = useState(1);
   const [sharing, setSharing] = useState(false);
 
@@ -32,7 +32,7 @@ export default function BirthdayScreen() {
 
   const shareMessage = [
     `🌴 *Mon Identité Traditionnelle Adjoukrou* 🌴`,
-    `📅 Date : ${day} ${MONTHS[m].fr} ${y} (${MONTHS[m].adj})`,
+    `📅 Date : ${info.adjWeekday} ${day} ${MONTHS[m].adj} ${y}`,
     `✨ Jour Adjoukrou : *${info.adjName}*`,
     info.name ? `👤 Prénom traditionnel : *${info.name}*` : null,
     meaning ? `📖 ${meaning.titre} : ${meaning.signification}` : null,
@@ -56,7 +56,7 @@ export default function BirthdayScreen() {
         await Share.share({ message: shareMessage });
       }
     } catch {
-      // Ignorer si l'utilisateur annule le partage
+      // Ignorer si annulé
     } finally {
       setSharing(false);
     }
@@ -69,7 +69,7 @@ export default function BirthdayScreen() {
 
       <View style={s.row}>
         <Stepper label="Jour" value={String(day)} onPlus={() => setD(wrap(day + 1, 1, maxD))} onMinus={() => setD(wrap(day - 1, 1, maxD))} />
-        <Stepper label="Mois" value={MONTHS[m].fr.slice(0, 4) + "."} onPlus={() => setM(wrap(m + 1, 0, 11))} onMinus={() => setM(wrap(m - 1, 0, 11))} />
+        <Stepper label="Awl (Mois)" value={MONTHS[m].adj.split(" (")[0]} smallVal onPlus={() => setM(wrap(m + 1, 0, 11))} onMinus={() => setM(wrap(m - 1, 0, 11))} />
         <Stepper label="Année" value={String(y)} onPlus={() => setY(Math.min(new Date().getFullYear(), y + 1))} onMinus={() => setY(Math.max(1900, y - 1))} />
       </View>
 
@@ -107,7 +107,7 @@ const s = StyleSheet.create({
   title: { fontSize: 24, fontWeight: "800", color: colors.accent },
   sub: { color: colors.muted, marginVertical: 8 },
   row: { flexDirection: "row", justifyContent: "space-between", marginVertical: 12 },
-  step: { flex: 1, alignItems: "center", backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, borderRadius: 14, marginHorizontal: 4, paddingVertical: 8 },
+  step: { flex: 1, alignItems: "center", justifyContent: "space-between", backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, borderRadius: 14, marginHorizontal: 4, paddingVertical: 8, paddingHorizontal: 4 },
   stepLabel: { fontSize: 11, color: colors.gold, fontWeight: "700", textTransform: "uppercase" },
   btn: { padding: 8 },
   btnTxt: { color: colors.accent, fontSize: 16 },
