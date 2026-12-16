@@ -46,3 +46,49 @@ export const DAY_NAMES: Record<string, string> = {
 
 // Clés "MM-JJ" qui sont des fêtes (affichées en rouge/ocre)
 export const HOLIDAYS = new Set(["04-01", "05-01", "05-09", "05-19", "05-26", "06-17"]);
+// ===== Signification culturelle et conseils des 6 jours du cycle =====
+export interface DayMeaning {
+  titre: string;
+  signification: string;
+  conseil: string;
+  statut: "Faste" | "Sacré / Repos" | "Neutre";
+}
+
+export const ADJ_DAY_MEANINGS: Record<string, DayMeaning> = {
+  Lis: {
+    titre: "Jour d'ouverture et de commencement",
+    signification: "Symbole de renouveau, d'initiative et de clarté d'esprit dans la tradition Léboutou.",
+    conseil: "Idéal pour démarrer un projet, entreprendre un voyage ou engager une démarche importante.",
+    statut: "Faste",
+  },
+  Libgis: {
+    titre: "Jour sacré de recueillement (En rouge)",
+    signification: "Jour de respect des ancêtres et de la terre. Traditonnellement marqué comme jour de repos spirituel.",
+    conseil: "Privilégiez la famille, le repos et les échanges pacifiques. Évitez les grands travaux de la terre.",
+    statut: "Sacré / Repos",
+  },
+  Low: {
+    titre: "Jour de rassemblement et de génération",
+    signification: "Évoque la cohésion sociale, la fraternité et la force des classes d'âge (fêtes de Low).",
+    conseil: "Favorable aux réunions familiales, aux célébrations, aux mariages coutumiers et aux alliances.",
+    statut: "Faste",
+  },
+  Litchôtch: {
+    titre: "Jour de réflexion et de discernement",
+    signification: "Journée propice à la sagesse, à l'écoute des anciens et à la résolution des différends.",
+    conseil: "Bon moment pour régler un litige, demander conseil ou planifier ses actions avec prudence.",
+    statut: "Neutre",
+  },
+  Li: {
+    titre: "Jour d'abondance et de récolte",
+    signification: "Associé à la prospérité, au travail fructueux et à la générosité de la nature.",
+    conseil: "Très favorable au commerce, aux échanges financiers et aux activités productives.",
+    statut: "Faste",
+  },
+  Lètchou: {
+    titre: "Jour de clôture et de bilan",
+    signification: "Marque la fin du cycle de 6 jours. Temps de bilan avant le retour de Lis.",
+    conseil: "Idéal pour achever les tâches en cours, nettoyer son espace et préparer le nouveau cycle.",
+    statut: "Neutre",
+  },
+};

@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, ScrollView, Share, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, ScrollView, Share, StyleSheet, Platform } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { colors } from "../theme";
-import { MONTHS } from "../data/adjoukrouData";
+import { MONTHS, ADJ_DAY_MEANINGS } from "../data/adjoukrouData";
 import { daysInMonth, getDayInfo } from "../utils/calendarLogic";
 import TodayCard from "../components/TodayCard";
 
@@ -18,19 +19,53 @@ function Stepper({ label, value, onMinus, onPlus }: { label: string; value: stri
 
 export default function BirthdayScreen() {
   const [y, setY] = useState(2000);
-  const [m, setM] = useState(0);
+  const [m, setM] = useState(3); // Avril par défaut (mois déjà complet)
   const [d, setD] = useState(1);
+  const [sharing, setSharing] = useState(false);
+
   const maxD = daysInMonth(y, m);
   const day = Math.min(d, maxD);
   const info = getDayInfo(y, m, day);
+  const meaning = ADJ_DAY_MEANINGS[info.adjName];
 
   const wrap = (v: number, min: number, max: number) => (v < min ? max : v > max ? min : v);
-  const text = `Je suis né(e) un ${info.adjName}${info.name ? ", jour de " + info.name : ""} !`;
+
+  const shareMessage = [
+    `🌴 *Mon Identité Traditionnelle Adjoukrou* 🌴`,
+    `📅 Date : ${day} ${MONTHS[m].fr} ${y} (${MONTHS[m].adj})`,
+    `✨ Jour Adjoukrou : *${info.adjName}*`,
+    info.name ? `👤 Prénom traditionnel : *${info.name}*` : null,
+    meaning ? `📖 ${meaning.titre} : ${meaning.signification}` : null,
+    `\nDécouvre ton jour sur : https://vercel.app`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  async function handleShare() {
+    if (sharing) return;
+    setSharing(true);
+    try {
+      if (Platform.OS === "web") {
+        if (navigator.share) {
+          await navigator.share({ title: "Mon Jour Adjoukrou", text: shareMessage });
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(shareMessage);
+          window.alert("Votre certificat Adjoukrou a été copié ! Collez-le sur WhatsApp.");
+        }
+      } else {
+        await Share.share({ message: shareMessage });
+      }
+    } catch {
+      // Ignorer si l'utilisateur annule le partage
+    } finally {
+      setSharing(false);
+    }
+  }
 
   return (
     <ScrollView contentContainerStyle={s.pad}>
       <Text style={s.title}>Mon jour de naissance</Text>
-      <Text style={s.sub}>Choisissez votre date de naissance pour découvrir votre jour adjoukrou.</Text>
+      <Text style={s.sub}>Choisissez votre date pour révéler votre identité et votre prénom traditionnel adjoukrou.</Text>
 
       <View style={s.row}>
         <Stepper label="Jour" value={String(day)} onPlus={() => setD(wrap(day + 1, 1, maxD))} onMinus={() => setD(wrap(day - 1, 1, maxD))} />
@@ -38,18 +73,37 @@ export default function BirthdayScreen() {
         <Stepper label="Année" value={String(y)} onPlus={() => setY(Math.min(new Date().getFullYear(), y + 1))} onMinus={() => setY(Math.max(1900, y - 1))} />
       </View>
 
-      <TodayCard info={info} label="Votre jour" />
-      {!info.name && <Text style={s.hint}>Le prénom de ce jour n'est pas encore renseigné (data/adjoukrouData.ts).</Text>}
+      <TodayCard info={info} label="Votre jour de naissance" />
 
-      <TouchableOpacity style={s.share} onPress={() => Share.share({ message: text })}>
-        <Text style={s.shareTxt}>Partager</Text>
+      {meaning && (
+        <View style={s.certCard}>
+          <View style={s.certHeader}>
+            <Ionicons name="ribbon-outline" size={20} color={colors.gold} />
+            <Text style={s.certBadge}>SIGNIFICATION DU JOUR {info.adjName.toUpperCase()}</Text>
+          </View>
+          <Text style={s.certTitle}>{meaning.titre}</Text>
+          <Text style={s.certBody}>{meaning.signification}</Text>
+          <View style={s.adviceBox}>
+            <Text style={s.adviceLabel}>💡 Conseil traditionnel ({meaning.statut}) :</Text>
+            <Text style={s.adviceTxt}>{meaning.conseil}</Text>
+          </View>
+        </View>
+      )}
+
+      {!info.name && (
+        <Text style={s.hint}>Le prénom de ce mois est en cours d'ajout dans la base culturelle.</Text>
+      )}
+
+      <TouchableOpacity style={s.share} onPress={handleShare} disabled={sharing}>
+        <Ionicons name="share-social-outline" size={20} color="#fff" style={{ marginRight: 8 }} />
+        <Text style={s.shareTxt}>{sharing ? "Préparation..." : "Partager mon identité sur WhatsApp"}</Text>
       </TouchableOpacity>
     </ScrollView>
   );
 }
 
 const s = StyleSheet.create({
-  pad: { padding: 16 },
+  pad: { padding: 16, paddingBottom: 32 },
   title: { fontSize: 24, fontWeight: "800", color: colors.accent },
   sub: { color: colors.muted, marginVertical: 8 },
   row: { flexDirection: "row", justifyContent: "space-between", marginVertical: 12 },
@@ -58,7 +112,15 @@ const s = StyleSheet.create({
   btn: { padding: 8 },
   btnTxt: { color: colors.accent, fontSize: 16 },
   val: { fontSize: 20, fontWeight: "700", color: colors.text },
-  hint: { color: colors.muted, textAlign: "center", marginTop: 8, fontSize: 12 },
-  share: { backgroundColor: colors.accent, borderRadius: 12, padding: 14, alignItems: "center", marginTop: 16 },
-  shareTxt: { color: "#fff", fontWeight: "700", fontSize: 16 },
+  certCard: { backgroundColor: colors.card, borderColor: colors.gold, borderWidth: 1, borderRadius: 14, padding: 14, marginTop: 14 },
+  certHeader: { flexDirection: "row", alignItems: "center", marginBottom: 6 },
+  certBadge: { fontSize: 11, fontWeight: "800", color: colors.gold, marginLeft: 6, letterSpacing: 0.5 },
+  certTitle: { fontSize: 16, fontWeight: "700", color: colors.text, marginBottom: 4 },
+  certBody: { fontSize: 13, color: colors.muted, lineHeight: 19 },
+  adviceBox: { backgroundColor: colors.bg, borderRadius: 10, padding: 10, marginTop: 10 },
+  adviceLabel: { fontSize: 12, fontWeight: "700", color: colors.accent, marginBottom: 2 },
+  adviceTxt: { fontSize: 12, color: colors.text, lineHeight: 18 },
+  hint: { color: colors.muted, textAlign: "center", marginTop: 10, fontSize: 12, fontStyle: "italic" },
+  share: { flexDirection: "row", justifyContent: "center", backgroundColor: colors.accent, borderRadius: 12, padding: 14, alignItems: "center", marginTop: 16 },
+  shareTxt: { color: "#fff", fontWeight: "700", fontSize: 15 },
 });
