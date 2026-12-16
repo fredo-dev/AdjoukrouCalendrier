@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet, Platform, Modal } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, Platform, Modal, Image } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -72,6 +72,11 @@ export default function App() {
       <SafeAreaView style={s.safe}>
         <StatusBar style="dark" />
 
+        <View style={s.header}>
+          <Image source={require("./assets/logo.png")} style={s.logo} />
+          <Text style={s.headerTitle}>Adjoukrou Calendrier</Text>
+        </View>
+
         {showBanner && (
           <View style={s.banner}>
             <TouchableOpacity style={s.installBtn} onPress={handleInstallClick}>
@@ -88,7 +93,7 @@ export default function App() {
           <View style={s.modalBg}>
             <View style={s.modalCard}>
               <Text style={s.modalTitle}>Installer Adjoukrou Calendrier</Text>
-              <Text style={s.modalStep}>1. Appuyez sur le menu du navigateur (les 3 points ⋮ en haut à droite sur Chrome/Phoenix, ou Partager sur iPhone).</Text>
+              <Text style={s.modalStep}>1. Appuyez sur le menu du navigateur (les 3 points ⋮ en haut à droite sur Chrome, ou Partager sur iPhone).</Text>
               <Text style={s.modalStep}>2. Sélectionnez « Ajouter à l'écran d'accueil » ou « Installer l'application ».</Text>
               <Text style={s.modalStep}>3. Validez : l'application apparaîtra sur votre téléphone et fonctionnera même sans internet !</Text>
               <TouchableOpacity style={s.modalBtn} onPress={() => setShowGuide(false)}>
@@ -112,6 +117,26 @@ export default function App() {
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   flex: { flex: 1 },
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 10,
+    backgroundColor: colors.card,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  logo: {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    marginRight: 10,
+  },
+  headerTitle: {
+    fontSize: 18,
+    fontWeight: "800",
+    color: colors.accent,
+  },
   banner: {
     flexDirection: "row",
     alignItems: "center",
