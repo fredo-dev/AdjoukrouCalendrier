@@ -20,7 +20,16 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/favicon.png",
+      "name": "Adjoukrou Calendrier",
+      "shortName": "Adjoukrou",
+      "description": "Calendrier traditionnel en langue Adjoukrou",
+      "display": "standalone",
+      "orientation": "portrait",
+      "backgroundColor": "#E6F4FE",
+      "themeColor": "#E6F4FE"
     },
     "plugins": [
       "expo-status-bar"
