@@ -1,1 +1,1 @@
-{"name":"Adjoukrou Calendrier","short_name":"Adjoukrou","start_url":"/","display":"standalone","background_color":"#E6F4FE","theme_color":"#E6F4FE","icons":[{"src":"/icon.png","sizes":"512x512","type":"image/png"}]}
+{"id":"/","name":"Adjoukrou Calendrier","short_name":"Adjoukrou","start_url":"/","scope":"/","display":"standalone","orientation":"portrait","background_color":"#E6F4FE","theme_color":"#E6F4FE","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
