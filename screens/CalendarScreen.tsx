@@ -390,3 +390,5 @@ const s = StyleSheet.create({
 
 
 
+  actionBtn: { flex: 1, paddingVertical: 11, borderRadius: 10, alignItems: "center", marginHorizontal: 4 },
+});
