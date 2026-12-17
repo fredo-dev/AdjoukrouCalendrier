@@ -1,80 +1,77 @@
 ﻿import { Platform } from "react-native";
 import { DayInfo } from "./calendarLogic";
 
-const PHONETIC_WEEKDAYS: Record<string, string> = {
-  "Nɛn ɛgŋ": "Nènn ègn",
-  "Lɛgŋ krɛkrɛ": "Lègn krè-krè",
-  "Sɛgŋ yoŋ ɛm": "Sègn yogn èm",
-  "Sɛgŋ yaŋan ɛm": "Sègn yanhan èm",
-  "Sɛgŋ yar ɛm": "Sègn yar èm",
-  "Sɛgŋ yen ɛm": "Sègn yénn èm",
-  "Maye": "Ma-yé",
+const CYCLE_FILES: Record<string, string> = {
+  Lis: "/audio/lis.mp3",
+  Libgis: "/audio/libgis.mp3",
+  Low: "/audio/low.mp3",
+  Litchôtch: "/audio/litchotch.mp3",
+  Li: "/audio/li.mp3",
+  Lètchou: "/audio/letchou.mp3",
 };
 
-const PHONETIC_MONTHS: string[] = [
-  "Aoul krè-krè",
-  "Aoul yogn",
-  "Aoul yanhan",
-  "Aoul yar",
-  "Aoul yénn",
-  "Aoul non-hon",
-  "Aoul lobgn",
-  "Aoul niwgn",
-  "Aoul libm",
-  "Aoul lèw",
-  "Aoul lèw ni krè-krè",
-  "Aoul lèw ni yogn",
+const WEEKDAY_FILES = [
+  "/audio/dimanche.mp3",
+  "/audio/lundi.mp3",
+  "/audio/mardi.mp3",
+  "/audio/mercredi.mp3",
+  "/audio/jeudi.mp3",
+  "/audio/vendredi.mp3",
+  "/audio/samedi.mp3",
 ];
 
-const PHONETIC_CYCLE: Record<string, string> = {
-  "Lis": "Liss",
-  "Libgis": "Lib-guiss",
-  "Low": "Low",
-  "Litchôtch": "Li-tchôtch",
-  "Li": "Li",
-  "Lètchou": "Lè-tchou",
-};
+let activeAudio: HTMLAudioElement | null = null;
 
-function cleanNameForSpeech(name: string): string {
-  return name
-    .replace(/ɛ/g, "è")
-    .replace(/ɔ/g, "o")
-    .replace(/ŋ/g, "gn")
-    .replace(/tʃ/g, "tch")
-    .replace(/\(le\)/gi, "")
-    .replace(/\//g, ", ");
+function playAudioSequence(urls: string[], onEnd?: () => void) {
+  if (urls.length === 0) {
+    if (onEnd) onEnd();
+    return;
+  }
+  const [first, ...rest] = urls;
+  const audio = new Audio(first);
+  activeAudio = audio;
+  audio.onended = () => playAudioSequence(rest, onEnd);
+  audio.onerror = () => playAudioSequence(rest, onEnd);
+  audio.play().catch(() => {
+    if (onEnd) onEnd();
+  });
 }
 
-export function speakAdjoukrouDate(info: DayInfo, onEnd?: () => void) {
-  const weekday = PHONETIC_WEEKDAYS[info.adjWeekday] ?? cleanNameForSpeech(info.adjWeekday);
-  const month = PHONETIC_MONTHS[info.month] ?? "";
-  const cycleDay = PHONETIC_CYCLE[info.adjName] ?? cleanNameForSpeech(info.adjName);
-  const personName = info.name ? cleanNameForSpeech(info.name) : "";
-
-  const sentence = `${weekday}, ${info.day} ${month}, ${info.year}. Jour ${cycleDay}${
-    personName ? `, ${personName}` : ""
-  }.`;
-
-  if (Platform.OS === "web" && typeof window !== "undefined" && "speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-
-    const utterance = new SpeechSynthesisUtterance(sentence);
-    utterance.lang = "fr-FR";
-    utterance.rate = 0.92;
-    utterance.pitch = 1.0;
-
-    if (onEnd) {
-      utterance.onend = () => onEnd();
-      utterance.onerror = () => onEnd();
-    }
-
-    window.speechSynthesis.speak(utterance);
-  } else {
+export async function speakAdjoukrouDate(info: DayInfo, onEnd?: () => void) {
+  stopSpeaking();
+  if (Platform.OS !== "web") {
     if (onEnd) onEnd();
+    return;
   }
+
+  const dow = new Date(info.year, info.month, info.day).getDay();
+  const sequence = [
+    WEEKDAY_FILES[dow],
+    `/audio/mois_${info.month + 1}.mp3`,
+    CYCLE_FILES[info.adjName],
+  ].filter(Boolean);
+
+  // Vérifie si au moins l'audio du jour du cycle a été déposé dans public/audio/
+  try {
+    const check = await fetch(CYCLE_FILES[info.adjName], { method: "HEAD" });
+    if (check.ok) {
+      playAudioSequence(sequence, onEnd);
+      return;
+    }
+  } catch {}
+
+  window.alert(
+    `Enregistrements vocaux en attente : dépose tes fichiers audio (${CYCLE_FILES[info.adjName]}, etc.) dans public/audio/ pour écouter la vraie voix Adjoukrou.`
+  );
+  if (onEnd) onEnd();
 }
 
 export function stopSpeaking() {
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio.currentTime = 0;
+    activeAudio = null;
+  }
   if (Platform.OS === "web" && typeof window !== "undefined" && "speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }
